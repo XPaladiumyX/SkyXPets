@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.8
+
+- Added StackMob integration: pets are excluded from stacking.
+- Cancels StackMob's `StackSpawnEvent` and `StackMergeEvent` when a SkyXPets pet is involved.
+- Removes stale StackMob stack data from newly spawned pets.
+- Removes already-stacked pet entities on load so the active pet respawns as a single pet.
+- Added StackMob as a soft dependency and provided compile dependency.
+
 ## 1.0.7
 
 - Let pets walk down slabs, stairs and short drops instead of teleporting immediately.

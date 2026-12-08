@@ -222,6 +222,12 @@ public final class PetManager {
       mob.getPersistentDataContainer().set(this.petKey, PersistentDataType.BYTE, (byte)1);
       mob.getPersistentDataContainer().set(this.ownerKey, PersistentDataType.STRING, owner.getUniqueId().toString());
       mob.getPersistentDataContainer().set(this.petIdKey, PersistentDataType.STRING, pet.petId());
+      for (NamespacedKey key : List.copyOf(mob.getPersistentDataContainer().getKeys())) {
+         if (key.getNamespace().equalsIgnoreCase("stackmob")) {
+            mob.getPersistentDataContainer().remove(key);
+         }
+      }
+
       mob.setHealth(mob.getAttribute(Attribute.MAX_HEALTH) == null ? 20.0 : mob.getAttribute(Attribute.MAX_HEALTH).getValue());
    }
 

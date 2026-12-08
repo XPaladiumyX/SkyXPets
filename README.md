@@ -13,6 +13,7 @@ Cosmetic miniature pets for SkyXNetwork.
 - Compatible food and XP list in the pet details menu.
 - Pets wander around a stationary owner, follow when the owner moves, and teleport when too far away.
 - Pets can walk down slabs, stairs and short drops; unsafe teleports are limited to traps, lava/fire and the distance limit.
+- Pets are excluded from StackMob stacking.
 - WorldGuard protected hub support.
 
 ## Build

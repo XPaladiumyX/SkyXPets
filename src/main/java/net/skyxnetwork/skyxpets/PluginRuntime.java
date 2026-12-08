@@ -1,5 +1,6 @@
 package net.skyxnetwork.skyxpets;
 
+import java.lang.reflect.Constructor;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Level;
 import net.skyxnetwork.skyxpets.bedrock.BedrockForms;
@@ -35,6 +36,7 @@ import net.skyxnetwork.skyxpets.pet.PetVisibility;
 import net.skyxnetwork.skyxpets.pet.SoundService;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.event.Listener;
 
 public final class PluginRuntime {
    private final SkyXPetsPlugin plugin;
@@ -119,6 +121,17 @@ public final class PluginRuntime {
          bedrockForms
       );
       this.menuService.setBedrockMenu(bedrockMenu);
+      if (Bukkit.getPluginManager().getPlugin("StackMob") != null) {
+         try {
+            Class<?> hookType = Class.forName("net.skyxnetwork.skyxpets.integration.StackMobHook");
+            Constructor<?> constructor = hookType.getConstructor(SkyXPetsPlugin.class);
+            Bukkit.getPluginManager().registerEvents((Listener) constructor.newInstance(plugin), plugin);
+            plugin.getLogger().info("StackMob integration enabled: pets are excluded from stacking.");
+         } catch (Throwable throwable) {
+            plugin.getLogger().warning("Could not enable StackMob pet exclusion: " + throwable);
+         }
+      }
+
       this.identityService = new PlayerIdentityService(plugin, this.dataService);
       this.adminService = new AdminService(plugin, this.dataService, this.identityService, this::pets, this::messages, this::config);
       this.petTicker = new PetTicker(

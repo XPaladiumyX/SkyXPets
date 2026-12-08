@@ -1,13 +1,13 @@
 name: SkyXPets
 prefix: SkyXPets
-version: '1.0.7'
+version: '1.0.8'
 main: net.skyxnetwork.skyxpets.SkyXPetsPlugin
 api-version: '26.1.2'
 load: POSTWORLD
 authors: [ SkyXNetwork ]
 website: https://skyxnetwork.net
 description: Cosmetic miniature pets for the SkyXNetwork.
-softdepend: [ floodgate ]
+softdepend: [ floodgate, StackMob ]
 
 commands:
   pets:
