@@ -1,0 +1,28 @@
+name: SkyXPets
+prefix: SkyXPets
+version: '1.0.5'
+main: net.skyxnetwork.skyxpets.SkyXPetsPlugin
+api-version: '26.1.2'
+load: POSTWORLD
+authors: [ SkyXNetwork ]
+website: https://skyxnetwork.net
+description: Cosmetic miniature pets for the SkyXNetwork.
+softdepend: [ floodgate ]
+
+commands:
+  pets:
+    description: Open the pet menu and manage your pet.
+    usage: /pets
+    permission: skyxpets.use
+  petadmin:
+    description: Admin commands for pet delivery and data.
+    usage: /petadmin
+    permission: skyxpets.admin
+
+permissions:
+  skyxpets.use:
+    description: Allows use of the player pet commands.
+    default: true
+  skyxpets.admin:
+    description: Allows use of the pet admin commands.
+    default: op

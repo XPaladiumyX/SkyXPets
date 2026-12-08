@@ -1,0 +1,304 @@
+pets:
+  wolf:
+    order: 1
+    display-name: "Wolf"
+    entity-type: WOLF
+    variant: PALE
+    scale: 0.38
+    movement: GROUND
+    menu-icon: BONE
+    description:
+      - "A loyal miniature wolf."
+    foods:
+      BONE: 90
+      BEEF: 70
+      COOKED_BEEF: 90
+      CHICKEN: 50
+      COOKED_CHICKEN: 70
+      MUTTON: 70
+      COOKED_MUTTON: 90
+      PORKCHOP: 70
+      COOKED_PORKCHOP: 90
+      RABBIT: 60
+      COOKED_RABBIT: 80
+      COD: 40
+      SALMON: 50
+    variants:
+      PALE:
+        display-name: "Pale"
+        unlock-level: 1
+      ASHEN:
+        display-name: "Ashen"
+        unlock-level: 1
+      BLACK:
+        display-name: "Black"
+        unlock-level: 1
+      CHESTNUT:
+        display-name: "Chestnut"
+        unlock-level: 1
+      RUSTY:
+        display-name: "Rusty"
+        unlock-level: 1
+      SNOWY:
+        display-name: "Snowy"
+        unlock-level: 1
+      SPOTTED:
+        display-name: "Spotted"
+        unlock-level: 1
+      STRIPED:
+        display-name: "Striped"
+        unlock-level: 1
+      WOODS:
+        display-name: "Woods"
+        unlock-level: 1
+    accessories:
+      wolf_armor:
+        display-name: "Wolf Armor"
+        material: WOLF_ARMOR
+        slot: BODY
+        unlock-level: 30
+
+  cat:
+    order: 2
+    display-name: "Cat"
+    entity-type: CAT
+    variant: TABBY
+    scale: 0.5
+    movement: GROUND
+    menu-icon: COD
+    description:
+      - "A quiet miniature cat."
+    foods:
+      COD: 70
+      COOKED_COD: 90
+      SALMON: 70
+      COOKED_SALMON: 90
+      TROPICAL_FISH: 100
+    variants:
+      TABBY:
+        display-name: "Tabby"
+        unlock-level: 1
+      BLACK:
+        display-name: "Black"
+        unlock-level: 1
+      RED:
+        display-name: "Red"
+        unlock-level: 1
+      SIAMESE:
+        display-name: "Siamese"
+        unlock-level: 1
+      BRITISH_SHORTHAIR:
+        display-name: "British Shorthair"
+        unlock-level: 1
+      CALICO:
+        display-name: "Calico"
+        unlock-level: 1
+      PERSIAN:
+        display-name: "Persian"
+        unlock-level: 1
+      RAGDOLL:
+        display-name: "Ragdoll"
+        unlock-level: 1
+      WHITE:
+        display-name: "White"
+        unlock-level: 1
+      JELLIE:
+        display-name: "Jellie"
+        unlock-level: 1
+      ALL_BLACK:
+        display-name: "All Black"
+        unlock-level: 1
+
+  fox:
+    order: 3
+    display-name: "Fox"
+    entity-type: FOX
+    variant: RED
+    scale: 0.4
+    movement: GROUND
+    menu-icon: SWEET_BERRIES
+    description:
+      - "A small fox with quick feet."
+    foods:
+      SWEET_BERRIES: 40
+      GLOW_BERRIES: 50
+      CHICKEN: 50
+      COOKED_CHICKEN: 70
+      RABBIT: 60
+      COOKED_RABBIT: 80
+      COD: 40
+      SALMON: 50
+    variants:
+      RED:
+        display-name: "Red"
+        unlock-level: 1
+      SNOW:
+        display-name: "Snow"
+        unlock-level: 1
+
+  axolotl:
+    order: 4
+    display-name: "Axolotl"
+    entity-type: AXOLOTL
+    variant: LUCY
+    scale: 0.55
+    movement: GROUND
+    menu-icon: TROPICAL_FISH
+    description:
+      - "A gentle miniature axolotl."
+    foods:
+      TROPICAL_FISH: 100
+      COD: 50
+      SALMON: 60
+    variants:
+      LUCY:
+        display-name: "Lucy"
+        unlock-level: 1
+      WILD:
+        display-name: "Wild"
+        unlock-level: 1
+      GOLD:
+        display-name: "Gold"
+        unlock-level: 1
+      CYAN:
+        display-name: "Cyan"
+        unlock-level: 1
+      BLUE:
+        display-name: "Blue"
+        unlock-level: 1
+
+  panda:
+    order: 5
+    display-name: "Panda"
+    entity-type: PANDA
+    variant: NORMAL
+    scale: 0.3
+    movement: GROUND
+    menu-icon: BAMBOO
+    description:
+      - "A tiny panda with a calm walk."
+    foods:
+      BAMBOO: 35
+      CAKE: 120
+    variants:
+      NORMAL:
+        display-name: "Normal"
+        unlock-level: 1
+      LAZY:
+        display-name: "Lazy"
+        unlock-level: 1
+      WORRIED:
+        display-name: "Worried"
+        unlock-level: 1
+      PLAYFUL:
+        display-name: "Playful"
+        unlock-level: 1
+      BROWN:
+        display-name: "Brown"
+        unlock-level: 1
+      WEAK:
+        display-name: "Weak"
+        unlock-level: 1
+      AGGRESSIVE:
+        display-name: "Aggressive"
+        unlock-level: 1
+
+  rabbit:
+    order: 6
+    display-name: "Rabbit"
+    entity-type: RABBIT
+    variant: BROWN
+    scale: 0.65
+    movement: GROUND
+    menu-icon: CARROT
+    description:
+      - "A small rabbit with a soft hop."
+    foods:
+      CARROT: 50
+      GOLDEN_CARROT: 100
+      DANDELION: 30
+      APPLE: 60
+    variants:
+      BROWN:
+        display-name: "Brown"
+        unlock-level: 1
+      WHITE:
+        display-name: "White"
+        unlock-level: 1
+      BLACK:
+        display-name: "Black"
+        unlock-level: 1
+      BLACK_AND_WHITE:
+        display-name: "Black and White"
+        unlock-level: 1
+      GOLD:
+        display-name: "Gold"
+        unlock-level: 1
+      SALT_AND_PEPPER:
+        display-name: "Salt and Pepper"
+        unlock-level: 1
+      THE_KILLER_BUNNY:
+        display-name: "Killer Bunny"
+        unlock-level: 1
+
+  bee:
+    order: 7
+    display-name: "Bee"
+    entity-type: BEE
+    scale: 0.55
+    movement: FLYING
+    menu-icon: HONEYCOMB
+    description:
+      - "A small bee that hovers nearby."
+    foods:
+      DANDELION: 50
+      POPPY: 50
+      BLUE_ORCHID: 70
+      ALLIUM: 70
+      SUNFLOWER: 60
+
+  parrot:
+    order: 8
+    display-name: "Parrot"
+    entity-type: PARROT
+    variant: RED
+    scale: 0.6
+    movement: FLYING
+    menu-icon: FEATHER
+    description:
+      - "A colorful parrot that flies beside you."
+    foods:
+      WHEAT_SEEDS: 35
+      MELON_SEEDS: 35
+      PUMPKIN_SEEDS: 35
+      BEETROOT_SEEDS: 35
+      APPLE: 60
+      SWEET_BERRIES: 40
+    variants:
+      RED:
+        display-name: "Red"
+        unlock-level: 1
+      BLUE:
+        display-name: "Blue"
+        unlock-level: 1
+      GREEN:
+        display-name: "Green"
+        unlock-level: 1
+      CYAN:
+        display-name: "Cyan"
+        unlock-level: 1
+      GRAY:
+        display-name: "Gray"
+        unlock-level: 1
+
+  allay:
+    order: 9
+    display-name: "Allay"
+    entity-type: ALLAY
+    scale: 0.55
+    movement: FLYING
+    menu-icon: AMETHYST_SHARD
+    description:
+      - "A little allay that floats at your side."
+    foods:
+      AMETHYST_SHARD: 100

@@ -1,0 +1,28 @@
+# Changelog
+
+## 1.0.5
+
+- Fixed wandering when the owner is standing still. `Player#getVelocity()` includes the standing gravity value on Y (`-0.0784`), so the previous full-velocity check considered the owner always moving. The check now uses only horizontal X/Z velocity.
+
+## 1.0.4
+
+- Removed the forced `lookAt(owner)` call.
+- Set `follow-side` and `flying-follow-side` to `0.0` by default.
+- Turning the player's head no longer moves or rotates the pet.
+
+## 1.0.3
+
+- Added independent wandering within 4 blocks when the owner is stationary.
+- Added `wander-enabled`, `wander-radius`, `wander-min-distance` and `wander-interval-seconds`.
+- Ground and flying pets supported.
+
+## 1.0.2
+
+- Removed the behind-the-player follow offset.
+- `follow-behind` and `flying-follow-behind` default to `0.0`.
+
+## 1.0.1
+
+- Fixed pet spawns in WorldGuard protected hub regions by clearing cancelled `CreatureSpawnEvent`s for pet spawns.
+- Increased ground speed to `0.55` and flying speed to `0.60`.
+- Added a warning when a pet spawn is still cancelled.

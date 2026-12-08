@@ -1,0 +1,214 @@
+main:
+  title: "<dark_gray>My Pets</dark_gray>"
+  size: 54
+  filler: GRAY_STAINED_GLASS_PANE
+  pet-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
+  pet-entry:
+    owned-name: "<white>%pet%</white>"
+    owned-lore:
+      - "<gray>Level %level%</gray>"
+      - "%description%"
+      - ""
+      - "<yellow>Click to open</yellow>"
+    locked-name: "<dark_gray>%pet%</dark_gray>"
+    locked-lore:
+      - "%description%"
+      - ""
+      - "<gray>Available in the store</gray>"
+      - "<aqua>%store%</aqua>"
+  buttons:
+    previous:
+      slot: 45
+      material: ARROW
+      name: "<white>Previous page</white>"
+      lore: []
+    next:
+      slot: 53
+      material: ARROW
+      name: "<white>Next page</white>"
+      lore: []
+    settings:
+      slot: 49
+      material: COMPARATOR
+      name: "<white>Settings</white>"
+      lore:
+        - "<gray>Manage hiding, sounds and particles.</gray>"
+
+details:
+  title: "<dark_gray>%pet%</dark_gray>"
+  size: 54
+  filler: GRAY_STAINED_GLASS_PANE
+  buttons:
+    xp:
+      slot: 4
+      material: EXPERIENCE_BOTTLE
+      name: "<white>Level %level%</white>"
+      lore:
+        - "%bar%"
+        - "<gray>%xp% / %required% XP</gray>"
+        - "<gray>%percent%% complete</gray>"
+    summon:
+      slot: 20
+      material: LIME_DYE
+      name: "<green>Summon</green>"
+      lore:
+        - "<gray>Make this your active pet.</gray>"
+    away:
+      slot: 20
+      material: RED_DYE
+      name: "<red>Store away</red>"
+      lore:
+        - "<gray>Hide your active pet.</gray>"
+    feed-one:
+      slot: 29
+      material: BONE
+      name: "<white>Feed 1</white>"
+      lore:
+        - "<gray>Feed one matching food item.</gray>"
+    feed-stack:
+      slot: 31
+      material: BONE
+      name: "<white>Feed a stack</white>"
+      lore:
+        - "<gray>Feed matching food from one stack.</gray>"
+    feed-all:
+      slot: 33
+      material: BONE
+      name: "<white>Feed all</white>"
+      lore:
+        - "<gray>Feed all matching food in your inventory.</gray>"
+    customize:
+      slot: 38
+      material: NAME_TAG
+      name: "<white>Customize</white>"
+      lore:
+        - "<gray>Rename, color, variant and accessory.</gray>"
+    back:
+      slot: 45
+      material: ARROW
+      name: "<white>Back</white>"
+      lore: []
+
+customize:
+  title: "<dark_gray>Customize</dark_gray>"
+  size: 27
+  filler: GRAY_STAINED_GLASS_PANE
+  buttons:
+    rename:
+      slot: 10
+      material: NAME_TAG
+      name: "<white>Rename</white>"
+      lore:
+        - "<gray>Type a new name in chat.</gray>"
+    colors:
+      slot: 12
+      material: RED_DYE
+      name: "<white>Name color</white>"
+      lore:
+        - "<gray>Choose a color or gradient.</gray>"
+    variants:
+      slot: 14
+      material: SPYGLASS
+      name: "<white>Variant</white>"
+      lore:
+        - "<gray>Choose an unlocked variant.</gray>"
+    accessories:
+      slot: 16
+      material: WOLF_ARMOR
+      name: "<white>Accessory</white>"
+      lore:
+        - "<gray>Choose an unlocked accessory.</gray>"
+    back:
+      slot: 22
+      material: ARROW
+      name: "<white>Back</white>"
+      lore: []
+
+settings:
+  title: "<dark_gray>Settings</dark_gray>"
+  size: 27
+  filler: GRAY_STAINED_GLASS_PANE
+  buttons:
+    hide:
+      slot: 10
+      material: RED_DYE
+      name: "<red>Hide my pet</red>"
+      lore:
+        - "<gray>Only you stop seeing your pet.</gray>"
+    show:
+      slot: 10
+      material: LIME_DYE
+      name: "<green>Show my pet</green>"
+      lore:
+        - "<gray>Make your pet visible to you again.</gray>"
+    sounds:
+      slot: 13
+      material: NOTE_BLOCK
+      name: "<white>Pet sounds: %state%</white>"
+      lore:
+        - "<gray>Click to toggle pet sounds.</gray>"
+    particles:
+      slot: 15
+      material: BLAZE_POWDER
+      name: "<white>Pet particles: %state%</white>"
+      lore:
+        - "<gray>Click to toggle particle effects.</gray>"
+    back:
+      slot: 22
+      material: ARROW
+      name: "<white>Back</white>"
+      lore: []
+
+colors:
+  title: "<dark_gray>Name color</dark_gray>"
+  size: 54
+  filler: GRAY_STAINED_GLASS_PANE
+  entry-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
+  entry-name: "<white>%color%</white>"
+  entry-lore:
+    - "<gray>Click to select this name color.</gray>"
+  selected-lore:
+    - "<green>Selected</green>"
+  locked-lore:
+    - "<gray>Unlocks at level %level%</gray>"
+  back:
+    slot: 49
+    material: ARROW
+    name: "<white>Back</white>"
+    lore: []
+
+variants:
+  title: "<dark_gray>Pet variant</dark_gray>"
+  size: 54
+  filler: GRAY_STAINED_GLASS_PANE
+  entry-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
+  entry-name: "<white>%variant%</white>"
+  entry-lore:
+    - "<gray>Click to select this variant.</gray>"
+  selected-lore:
+    - "<green>Selected</green>"
+  locked-lore:
+    - "<gray>Unlocks at level %level%</gray>"
+  back:
+    slot: 49
+    material: ARROW
+    name: "<white>Back</white>"
+    lore: []
+
+accessories:
+  title: "<dark_gray>Accessory</dark_gray>"
+  size: 54
+  filler: GRAY_STAINED_GLASS_PANE
+  entry-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
+  entry-name: "<white>%accessory%</white>"
+  entry-lore:
+    - "<gray>Click to equip this accessory.</gray>"
+  selected-lore:
+    - "<green>Equipped</green>"
+  locked-lore:
+    - "<gray>Unlocks at level %level%</gray>"
+  back:
+    slot: 49
+    material: ARROW
+    name: "<white>Back</white>"
+    lore: []

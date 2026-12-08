@@ -1,0 +1,238 @@
+config-version: 1
+
+database:
+  host: "127.0.0.1"
+  port: 3306
+  name: "skyxpets"
+  username: "skyxpets"
+  password: "change_me"
+  pool-size: 5
+  connection-timeout-ms: 5000
+  use-ssl: true
+
+network:
+  server-id: "survival"
+  lock-wait-ms: 8000
+  lock-lease-seconds: 20
+  lock-heartbeat-seconds: 10
+  sync-poll-seconds: 3
+  sync-event-retention-days: 7
+
+behavior:
+  task-ticks: 2
+  path-refresh-ticks: 8
+  teleport-distance: 12.0
+  follow-behind: 0.0
+  follow-side: 0.0
+  flying-follow-behind: 0.0
+  flying-follow-side: 0.0
+  flying-hover-height: 2.0
+  flying-anchor-distance: 0.5
+  stop-distance: 0.5
+  resume-distance: 0.75
+  ground-speed: 0.55
+  flying-speed: 0.60
+  stuck-seconds: 3
+  combat-hide-enabled: true
+  combat-hide-seconds: 8
+  wander-enabled: true
+  wander-radius: 4.0
+  wander-min-distance: 1.5
+  wander-interval-seconds: 3
+  disabled-worlds: []
+
+leveling:
+  max-level: 50
+  formula: "50 + 25 * level"
+  rewards:
+    naming: 1
+    particle-trail: 10
+    gradient-names: 20
+    accessories: 30
+    aura: 40
+    mythic: 50
+  progress-bar:
+    length: 20
+    filled: "|"
+    empty: "|"
+    filled-color: "#55FF55"
+    empty-color: "#555555"
+    max-label: "MAX"
+
+naming:
+  min-length: 3
+  max-length: 16
+  timeout-seconds: 60
+  cancel-keyword: "cancel"
+  name-tag-format: "%name% <gray>Lvl%level%</gray>"
+  blocked-words:
+    - "admin"
+    - "server"
+    - "staff"
+    - "owner"
+    - "moderator"
+    - "helper"
+    - "support"
+    - "skyx"
+    - "skyxnetwork"
+
+store:
+  link: "https://store.example.com"
+
+colors:
+  default-color: "white"
+  options:
+    white:
+      display-name: "White"
+      color: "#FFFFFF"
+      unlock-level: 1
+      icon: WHITE_DYE
+    black:
+      display-name: "Black"
+      color: "#202020"
+      unlock-level: 1
+      icon: BLACK_DYE
+    gray:
+      display-name: "Gray"
+      color: "#A8A8A8"
+      unlock-level: 1
+      icon: GRAY_DYE
+    red:
+      display-name: "Red"
+      color: "#FF5555"
+      unlock-level: 1
+      icon: RED_DYE
+    blue:
+      display-name: "Blue"
+      color: "#5599FF"
+      unlock-level: 1
+      icon: BLUE_DYE
+    green:
+      display-name: "Green"
+      color: "#55DD77"
+      unlock-level: 1
+      icon: LIME_DYE
+    yellow:
+      display-name: "Yellow"
+      color: "#FFDD55"
+      unlock-level: 5
+      icon: YELLOW_DYE
+    aqua:
+      display-name: "Aqua"
+      color: "#55DDDD"
+      unlock-level: 5
+      icon: CYAN_DYE
+    purple:
+      display-name: "Purple"
+      color: "#BB77FF"
+      unlock-level: 5
+      icon: PURPLE_DYE
+    pink:
+      display-name: "Pink"
+      color: "#FF88CC"
+      unlock-level: 5
+      icon: PINK_DYE
+    orange:
+      display-name: "Orange"
+      color: "#FFAA44"
+      unlock-level: 5
+      icon: ORANGE_DYE
+    lime:
+      display-name: "Lime"
+      color: "#88FF55"
+      unlock-level: 5
+      icon: LIME_DYE
+    sunset:
+      display-name: "Sunset Gradient"
+      gradient:
+        - "#FFAA00"
+        - "#FF5555"
+      unlock-level: 20
+      icon: ORANGE_DYE
+    ocean:
+      display-name: "Ocean Gradient"
+      gradient:
+        - "#00DDFF"
+        - "#2244FF"
+      unlock-level: 20
+      icon: LIGHT_BLUE_DYE
+    aurora:
+      display-name: "Aurora Gradient"
+      gradient:
+        - "#55FF99"
+        - "#55DDFF"
+        - "#BB77FF"
+      unlock-level: 20
+      icon: MAGENTA_DYE
+
+particles:
+  enabled: true
+  interval-ticks: 10
+  view-distance: 24
+  bedrock-fallback: "END_ROD"
+  trail:
+    particle: "END_ROD"
+    count: 1
+    offset-x: 0.18
+    offset-y: 0.25
+    offset-z: 0.18
+    speed: 0.0
+  bonus-trail:
+    particle: "HEART"
+    count: 1
+    offset-x: 0.25
+    offset-y: 0.35
+    offset-z: 0.25
+    speed: 0.0
+  aura:
+    particle: "ENCHANT"
+    count: 6
+    offset-x: 0.55
+    offset-y: 0.45
+    offset-z: 0.55
+    speed: 0.01
+  mythic:
+    particle: "TOTEM_OF_UNDYING"
+    count: 2
+    offset-x: 0.35
+    offset-y: 0.5
+    offset-z: 0.35
+    speed: 0.01
+  level-up:
+    particle: "HAPPY_VILLAGER"
+    count: 12
+    offset-x: 0.5
+    offset-y: 0.6
+    offset-z: 0.5
+    speed: 0.02
+
+sounds:
+  enabled: true
+  menu-click:
+    sound: "UI_BUTTON_CLICK"
+    volume: 0.6
+    pitch: 1.0
+  level-up:
+    sound: "ENTITY_PLAYER_LEVELUP"
+    volume: 0.8
+    pitch: 1.1
+  feed:
+    sound: "ENTITY_GENERIC_EAT"
+    volume: 0.7
+    pitch: 1.0
+  error:
+    sound: "ENTITY_VILLAGER_NO"
+    volume: 0.7
+    pitch: 1.0
+  open:
+    sound: "BLOCK_CHEST_OPEN"
+    volume: 0.6
+    pitch: 1.0
+
+integrations:
+  bedrock:
+    enabled: true
+    force-solid-names: false
+  vanish:
+    metadata-keys:
+      - "vanished"
