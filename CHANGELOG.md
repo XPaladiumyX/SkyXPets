@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.6
+
+- Restore the pet's custom name tag visibility every second.
+- Rebuild the name tag if another plugin clears it.
+- Fixes the missing pet name/level above the pet in `world_hub`.
+
 ## 1.0.5
 
 - Fixed wandering when the owner is standing still. `Player#getVelocity()` includes the standing gravity value on Y (`-0.0784`), so the previous full-velocity check considered the owner always moving. The check now uses only horizontal X/Z velocity.

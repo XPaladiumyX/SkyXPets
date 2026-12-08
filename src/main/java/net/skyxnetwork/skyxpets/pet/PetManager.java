@@ -245,6 +245,15 @@ public final class PetManager {
       runtime.entity().setCustomNameVisible(true);
    }
 
+   public void ensureNameTag(Player owner, PetRuntime runtime) {
+      if (runtime.entity().customName() == null) {
+         runtime.entity().customName(this.nameTagService.build(owner, runtime.pet(), runtime.definition(), this.config.get()));
+      }
+      if (!runtime.entity().isCustomNameVisible()) {
+         runtime.entity().setCustomNameVisible(true);
+      }
+   }
+
    public void updateVisibility(Player owner, PetRuntime runtime) {
       boolean hidden = this.visibility.shouldHide(owner);
       if (runtime.hidden() != hidden) {

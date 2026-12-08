@@ -1,6 +1,6 @@
 name: SkyXPets
 prefix: SkyXPets
-version: '1.0.5'
+version: '1.0.6'
 main: net.skyxnetwork.skyxpets.SkyXPetsPlugin
 api-version: '26.1.2'
 load: POSTWORLD

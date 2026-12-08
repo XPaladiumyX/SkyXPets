@@ -112,6 +112,7 @@ public final class PetTicker implements Runnable {
 
                   if (this.tick - runtime.lastProgressCheck() >= 20L) {
                      runtime.lastProgressCheck(this.tick);
+                     this.petManager.ensureNameTag(owner, runtime);
                      Location previous = runtime.lastPosition();
                      Location petLocation = runtime.entity().getLocation();
                      boolean farFromOwner = petLocation.distanceSquared(owner.getLocation()) > 9.0;
