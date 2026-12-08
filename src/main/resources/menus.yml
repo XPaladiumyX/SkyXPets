@@ -77,6 +77,12 @@ details:
       name: "<white>Feed all</white>"
       lore:
         - "<gray>Feed all matching food in your inventory.</gray>"
+    foods:
+      slot: 24
+      material: APPLE
+      name: "<white>Compatible foods</white>"
+      lore:
+        - "<gray>Feed these items to gain XP:</gray>"
     customize:
       slot: 38
       material: NAME_TAG

@@ -81,8 +81,14 @@ public final class PetSafety {
    public boolean unsafeCurrent(Location location, Movement movement) {
       Block feet = location.getBlock();
       Block head = feet.getRelative(0, 1, 0);
-      Block floor = feet.getRelative(0, -1, 0);
-      return !feet.isPassable() || !head.isPassable() || feet.isLiquid() || this.isTrigger(feet.getType()) || this.isTrigger(floor.getType());
+      if (feet.getType() == Material.LAVA || head.getType() == Material.LAVA
+         || feet.getType() == Material.FIRE || head.getType() == Material.FIRE) {
+         return true;
+      }
+
+      // Slabs, stairs and short falls are valid movement. Only teleport when
+      // the pet is actually trapped in a two-block solid area.
+      return !feet.isPassable() && !head.isPassable();
    }
 
    public boolean isTrigger(Material material) {

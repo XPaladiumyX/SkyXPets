@@ -3,6 +3,7 @@ package net.skyxnetwork.skyxpets.menu;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -55,6 +56,7 @@ public final class MenuService implements Listener {
    private final Map<UUID, MenuSession> sessions = new ConcurrentHashMap<>();
    private final AtomicLong sessionCounter = new AtomicLong();
    private RenameService renameService;
+   private BedrockMenuService bedrockMenu;
 
    public MenuService(
       SkyXPetsPlugin plugin,
@@ -82,7 +84,15 @@ public final class MenuService implements Listener {
       this.renameService = renameService;
    }
 
+   public void setBedrockMenu(BedrockMenuService bedrockMenu) {
+      this.bedrockMenu = bedrockMenu;
+   }
+
    public void openMain(Player player) {
+      if (this.bedrockMenu != null && this.bedrockMenu.openMain(player)) {
+         return;
+      }
+
       this.openMain(player, 0);
    }
 
@@ -172,6 +182,20 @@ public final class MenuService implements Listener {
             this.placeButton(session, spec.button("feed-one"), MenuAction.of(MenuAction.Action.FEED_ONE), placeholders);
             this.placeButton(session, spec.button("feed-stack"), MenuAction.of(MenuAction.Action.FEED_STACK), placeholders);
             this.placeButton(session, spec.button("feed-all"), MenuAction.of(MenuAction.Action.FEED_ALL), placeholders);
+            ButtonSpec foodsSpec = spec.buttons().get("foods");
+            if (foodsSpec != null) {
+               List<String> foodsLore = new ArrayList<>(foodsSpec.lore());
+               for (Map.Entry<Material, Integer> entry : definition.foods().entrySet()) {
+                  foodsLore.add("<gray>• <white>" + this.prettyMaterial(entry.getKey()) + "</white> <dark_gray>(+" + entry.getValue() + " XP)</dark_gray>");
+               }
+
+               this.placeItem(
+                  session,
+                  foodsSpec.slot(),
+                  ItemUtil.item(foodsSpec.material(), Text.render(foodsSpec.name(), placeholders), Text.renderList(foodsLore, placeholders))
+               );
+            }
+
             this.placeButton(session, spec.button("customize"), MenuAction.of(MenuAction.Action.CUSTOMIZE), placeholders);
             this.placeButton(session, spec.button("back"), MenuAction.of(MenuAction.Action.BACK), placeholders);
             this.finishOpen(player, session);
@@ -422,6 +446,24 @@ public final class MenuService implements Listener {
       }
 
       return lore;
+   }
+
+   private String prettyMaterial(Material material) {
+      String[] parts = material.name().toLowerCase(Locale.ROOT).split("_");
+      StringBuilder builder = new StringBuilder();
+      for (String part : parts) {
+         if (part.isEmpty()) {
+            continue;
+         }
+
+         if (builder.length() > 0) {
+            builder.append(' ');
+         }
+
+         builder.append(Character.toUpperCase(part.charAt(0))).append(part.substring(1));
+      }
+
+      return builder.toString();
    }
 
    private String bar(ProgressBarSettings settings, int percent) {

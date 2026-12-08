@@ -9,7 +9,10 @@ Cosmetic miniature pets for SkyXNetwork.
 - Cross-server pet data and session locks.
 - Pet levels, feeding, name colors, variants and accessories.
 - Java and Floodgate/Bedrock username support.
+- Native Bedrock forms through Floodgate/Cumulus, plus the Java inventory menu.
+- Compatible food and XP list in the pet details menu.
 - Pets wander around a stationary owner, follow when the owner moves, and teleport when too far away.
+- Pets can walk down slabs, stairs and short drops; unsafe teleports are limited to traps, lava/fire and the distance limit.
 - WorldGuard protected hub support.
 
 ## Build

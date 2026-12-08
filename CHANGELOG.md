@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.7
+
+- Let pets walk down slabs, stairs and short drops instead of teleporting immediately.
+- Only teleport when the pet is trapped in solid blocks, in lava/fire, or beyond the distance limit.
+- Added a Bedrock (Floodgate/Cumulus) pet menu. Java players keep the inventory GUI.
+- Added compatible food lists with XP values to the pet details GUI and the Bedrock details form.
+- Added Floodgate API and Cumulus compile-time dependencies.
+
 ## 1.0.6
 
 - Restore the pet's custom name tag visibility every second.

@@ -2,6 +2,7 @@ package net.skyxnetwork.skyxpets;
 
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Level;
+import net.skyxnetwork.skyxpets.bedrock.BedrockForms;
 import net.skyxnetwork.skyxpets.command.PetAdminCommand;
 import net.skyxnetwork.skyxpets.command.PetsCommand;
 import net.skyxnetwork.skyxpets.config.LoadedConfig;
@@ -19,6 +20,7 @@ import net.skyxnetwork.skyxpets.level.LevelService;
 import net.skyxnetwork.skyxpets.listener.OrphanListener;
 import net.skyxnetwork.skyxpets.listener.PetProtectionListener;
 import net.skyxnetwork.skyxpets.listener.PlayerLifecycleListener;
+import net.skyxnetwork.skyxpets.menu.BedrockMenuService;
 import net.skyxnetwork.skyxpets.menu.MenuService;
 import net.skyxnetwork.skyxpets.naming.RenameService;
 import net.skyxnetwork.skyxpets.pet.AccessoryService;
@@ -104,6 +106,19 @@ public final class PluginRuntime {
       this.renameService = new RenameService(plugin, this::config, this::pets, this::messages, this.dataService, this.petManager);
       this.renameService.setMenuService(this.menuService);
       this.menuService.setRenameService(this.renameService);
+      BedrockForms bedrockForms = new BedrockForms(plugin);
+      BedrockMenuService bedrockMenu = new BedrockMenuService(
+         plugin,
+         this::config,
+         this::pets,
+         this::messages,
+         this.dataService,
+         this.petManager,
+         this.feedingService,
+         this.soundService,
+         bedrockForms
+      );
+      this.menuService.setBedrockMenu(bedrockMenu);
       this.identityService = new PlayerIdentityService(plugin, this.dataService);
       this.adminService = new AdminService(plugin, this.dataService, this.identityService, this::pets, this::messages, this::config);
       this.petTicker = new PetTicker(
