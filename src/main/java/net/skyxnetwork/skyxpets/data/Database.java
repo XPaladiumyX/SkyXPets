@@ -20,7 +20,9 @@ public final class Database implements AutoCloseable {
       config.setUsername(settings.username());
       config.setPassword(settings.password());
       config.setMaximumPoolSize(settings.poolSize());
-      config.setMinimumIdle(Math.min(1, settings.poolSize()));
+      config.setMinimumIdle(0);
+      config.setIdleTimeout(60_000L);
+      config.setMaxLifetime(600_000L);
       config.setConnectionTimeout(settings.connectionTimeoutMs());
       config.setValidationTimeout(Math.min(3000L, settings.connectionTimeoutMs()));
       config.setInitializationFailTimeout(-1L);

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.9
+
+- Tuned the Hikari pool for database restarts: no minimum idle connection, 60 second idle timeout and 10 minute max lifetime.
+- Transient connection failures during pet sync polling are now logged at INFO with an automatic retry instead of a warning.
+- Reduces stale connection warnings when MariaDB is restarted or upgraded.
+
 ## 1.0.8
 
 - Added StackMob integration: pets are excluded from stacking.

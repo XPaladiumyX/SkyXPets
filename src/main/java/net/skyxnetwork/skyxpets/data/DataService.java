@@ -1,6 +1,7 @@
 package net.skyxnetwork.skyxpets.data;
 
 import java.sql.SQLException;
+import java.sql.SQLTransientConnectionException;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -547,7 +548,11 @@ public final class DataService {
                this.syncRepository.prune(this.config.get().network().syncEventRetentionDays());
             }
          } catch (SQLException exception) {
-            this.logDatabaseFailure("Could not poll pet sync events", exception);
+            if (exception instanceof SQLTransientConnectionException || this.isConnectionFailure(exception)) {
+               this.logger.log(Level.INFO, "Pet sync paused: database temporarily unavailable; retrying.");
+            } else {
+               this.logDatabaseFailure("Could not poll pet sync events", exception);
+            }
             this.databaseReady = false;
             this.scheduleDatabaseRetry();
          }
@@ -670,6 +675,11 @@ public final class DataService {
             this.logger.log(Level.FINE, "Skipping main thread task during shutdown", exception);
          }
       }
+   }
+
+   private boolean isConnectionFailure(SQLException exception) {
+      String state = exception.getSQLState();
+      return state != null && state.startsWith("08");
    }
 
    private void logDatabaseFailure(String message, Exception exception) {
